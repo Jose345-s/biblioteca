@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sistema de Biblioteca</title>
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Sistema de Gestión de Biblioteca</h1>
+    </header>
+
+    <!-- SECCIÓN: BÚSQUEDA -->
+    <section class="search-section" aria-labelledby="busqueda-titulo">
+      <h2 id="busqueda-titulo">Búsqueda de Libros</h2>
+
+      <div class="form-group">
+        <label for="tipo-busqueda">Buscar por:</label>
+        <select id="tipo-busqueda" title="Seleccione el criterio de búsqueda" aria-label="Buscar por">
+          <option value="titulo">Título</option>
+          <option value="autor">Autor</option>
+          <option value="codigo">Código</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="termino-busqueda">Ingrese el valor a buscar:</label>
+        <input id="termino-busqueda" type="text" placeholder="Ej: Cien años de soledad" aria-label="Término de búsqueda" />
+      </div>
+
+      <button id="boton-buscar">Buscar libro</button>
+    </section>
+
+    <!-- SECCIÓN: RESULTADOS -->
+    <section class="results-section" aria-labelledby="resultados-titulo">
+      <h2 id="resultados-titulo">Resultados de Búsqueda</h2>
+      <div id="resultados-busqueda">
+        <p class="book-not-found">Realice una búsqueda para ver los libros disponibles</p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: PRÉSTAMOS -->
+    <section class="loan-section" aria-labelledby="prestamos-titulo">
+      <h2 id="prestamos-titulo">Gestión de Préstamos</h2>
+
+      <div class="loan-details">
+        <div class="left">
+          <div class="form-group">
+            <label for="libro-seleccionado">Libro seleccionado:</label>
+            <select id="libro-seleccionado" title="Seleccione un libro para préstamo" aria-label="Libro seleccionado">
+              <option value="">-- Seleccione un libro --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="dias-prestamo">Días de préstamo (máximo 15):</label>
+            <input id="dias-prestamo" type="number" min="1" max="15" value="3" aria-label="Días de préstamo" />
+          </div>
+
+          <button id="boton-calcular">Calcular Fecha de Devolución</button>
+        </div>
+
+        <div class="right">
+          <div class="form-group">
+            <label for="fecha-devolucion">Fecha de devolución:</label>
+            <input id="fecha-devolucion" type="text" readonly aria-label="Fecha de devolución" />
+          </div>
+
+          <button id="boton-prestar">Registrar Préstamo</button>
+        </div>
+      </div>
+
+      <div id="mensaje-prestamo" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
